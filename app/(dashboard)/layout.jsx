@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { useAuth } from "@/contexts/auth-context"
-import { useRouter } from "next/navigation"
+import { useRouter, usePathname } from "next/navigation"
+import { Menu } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar"
 import "./dashboard.css"
@@ -12,6 +13,20 @@ export default function DashboardLayout({ children }) {
   const { user, loading } = useAuth()
   const router = useRouter()
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const pathname = usePathname()
+
+  // Close the mobile sidebar after navigating
+  useEffect(() => {
+    setSidebarOpen(false)
+  }, [pathname])
+
+  // Close the mobile sidebar with Escape
+  useEffect(() => {
+    if (!sidebarOpen) return
+    const onKey = (e) => e.key === "Escape" && setSidebarOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [sidebarOpen])
 
   // Redirect to login if not authenticated. Navigation is a side effect, so it
   // must run in an effect, not during render.
@@ -63,6 +78,19 @@ export default function DashboardLayout({ children }) {
           onClose={() => setSidebarOpen(false)}
         />
         <main className="dashboard-main" style={{ minHeight: "calc(100vh - 65px)" }}>
+          {/* Mobile-only bar with the sidebar toggle */}
+          <div className="dashboard-mobile-bar">
+            <button
+              type="button"
+              className="dashboard-mobile-toggle"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open dashboard menu"
+              aria-expanded={sidebarOpen}
+            >
+              <Menu size={18} />
+              Menu
+            </button>
+          </div>
           <div className="dashboard-content">
             {children}
           </div>

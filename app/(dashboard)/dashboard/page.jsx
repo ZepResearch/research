@@ -76,12 +76,11 @@ export default function DashboardPage() {
   const conferencesById = new Map(conferences.map((c) => [c.id, c]))
   const regConference = (reg) => registrationConference(reg, conferencesById)
   const regDate = (reg) => registrationDate(reg, regConference(reg))
-  const upcomingCount = registrations.filter((r) => {
-    const d = regDate(r)
-    return d && d > now
-  }).length
-
   const registeredConfIds = new Set(registrations.map((r) => r.conference).filter(Boolean))
+  // Distinct conferences the user registered for (registrations without a linked
+  // conference record still count individually)
+  const myConferenceCount =
+    registeredConfIds.size + registrations.filter((r) => !r.conference).length
   const futureConferences = conferences.filter((c) => isFutureConference(c, now))
   const featured =
     futureConferences.find((c) => !registeredConfIds.has(c.id)) || futureConferences[0]
@@ -245,11 +244,11 @@ export default function DashboardPage() {
             <ul className="zd-stats">
               <li>
                 <CalendarDays size={18} className="zd-tone-blue" />
-                Total Conferences <strong>{registrations.length}</strong>
+                My Conferences <strong>{myConferenceCount}</strong>
               </li>
               <li>
                 <Star size={18} className="zd-tone-blue" fill="currentColor" />
-                Upcoming <strong>{upcomingCount}</strong>
+                Upcoming <strong>{futureConferences.length}</strong>
               </li>
               <li>
                 <BookMarked size={18} className="zd-tone-blue" />
