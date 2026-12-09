@@ -298,3 +298,43 @@
 .zd-fc-actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
 .zd-fc-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .zd-fc-links .zd-link { font-size: 13px; }
+
+/* ===== Learning Center / Support ===== */
+.zd-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+.zd-info-card { display: flex; flex-direction: column; gap: 8px; }
+.zd-info-card h3 { font-size: 16px; font-weight: 700; color: #0f172a; margin: 4px 0 0; }
+.dark .zd-info-card h3 { color: #e2e8f0; }
+.zd-info-card .zd-muted { flex: 1; overflow-wrap: anywhere; }
+.zd-info-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.zd-faq details {
+  border-bottom: 1px solid #e8ecf4;
+  padding: 14px 0;
+}
+.dark .zd-faq details { border-bottom-color: #2a2d3a; }
+.zd-faq details:last-child { border-bottom: none; }
+.zd-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.dark .zd-faq summary { color: #e2e8f0; }
+.zd-faq summary::-webkit-details-marker { display: none; }
+.zd-faq summary svg { flex-shrink: 0; transition: transform 0.2s ease; color: #64748b; }
+.zd-faq details[open] summary svg { transform: rotate(180deg); }
+.zd-faq-answer { margin-top: 10px; font-size: 14px; line-height: 1.6; color: #64748b; }
+.zd-faq-answer a { color: #2563eb; font-weight: 600; }
+.zd-info-links .zd-tile { padding: 16px 10px; font-size: 13px; }

@@ -1051,6 +1051,32 @@
   background: #1e2233;
 }
 
+/* Mobile bar holding the sidebar toggle (shown only on small screens) */
+.dashboard-mobile-bar {
+  display: none;
+}
+
+.dashboard-mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #e8ecf4;
+  background: #fff;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dark .dashboard-mobile-toggle {
+  border-color: #2a2d3a;
+  background: #1e2233;
+  color: #e2e8f0;
+}
+
 /* ===== Admin Dashboard ===== */
 .admin-layout {
   display: flex;
@@ -1532,6 +1558,21 @@
 
   .dashboard-main {
     margin-left: 0;
+  }
+
+  .dashboard-mobile-bar {
+    display: flex;
+    position: sticky;
+    top: 65px;
+    z-index: 30;
+    padding: 10px 16px;
+    background: #f5f7fb;
+    border-bottom: 1px solid #e8ecf4;
+  }
+
+  .dark .dashboard-mobile-bar {
+    background: #0f1117;
+    border-bottom-color: #2a2d3a;
   }
 
   .admin-sidebar {

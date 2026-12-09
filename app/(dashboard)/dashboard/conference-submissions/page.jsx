@@ -5,7 +5,14 @@ import Link from "next/link"
 import { useAuth } from "@/contexts/auth-context"
 import { useDashboardData } from "@/contexts/dashboard-context"
 import RefreshDashboardButton from "@/components/dashboard/RefreshDashboardButton"
-import pb, { getImageUrl } from "@/lib/pocketbase"
+import { getImageUrl } from "@/lib/pocketbase"
+import {
+  conferenceImage,
+  conferenceDate,
+  formatConferenceDate,
+  conferenceVenue,
+  registrationConference,
+} from "@/lib/conference-utils"
 import {
   FileText,
   ArrowLeft,
@@ -94,13 +101,14 @@ export default function ConferenceSubmissionsPage() {
             </div>
           ) : (
             submissions.map((sub) => {
-              const conf = sub.expand?.conference
-              const confTitle = conf?.title || "Conference Paper Submission"
-              const confLocation = conf?.location || "Online"
-              const confDate = conf?.date || ""
+              // `conference` relation may expand to a record or an array of records
+              const conf = registrationConference(sub)
+              const confTitle = conf?.title || sub.conf_name || "Conference Paper Submission"
+              const confLocation = conf ? conferenceVenue(conf) : ""
+              const confDateObj = conferenceDate(conf)
               const confDescription = conf?.shortDescription || conf?.description || ""
               const websiteUrl = conf?.websiteUrl
-              const confImg = conf?.img || null
+              const confImg = conferenceImage(conf)
 
               const createdDate = sub.created
                 ? new Date(sub.created).toLocaleDateString("en-US", {
@@ -174,13 +182,10 @@ export default function ConferenceSubmissionsPage() {
                             <MapPin size={13} className="text-cyan-600 dark:text-cyan-400" /> {confLocation}
                           </span>
                         )}
-                        {confDate && (
+                        {confDateObj && (
                           <span className="inline-flex items-center gap-1">
-                            <Clock size={13} className="text-cyan-600 dark:text-cyan-400" /> 
-                            {typeof confDate === "string" && confDate.length > 10 
-                              ? new Date(confDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-                              : confDate
-                            }
+                            <Clock size={13} className="text-cyan-600 dark:text-cyan-400" />
+                            {formatConferenceDate(confDateObj)}
                           </span>
                         )}
                         {conf?.cpd_accredited && (

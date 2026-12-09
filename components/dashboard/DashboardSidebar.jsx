@@ -37,7 +37,7 @@ const baseNavItems = [
   { label: "Certificates", href: "/dashboard/certificates", icon: Award },
   { label: "Membership", href: "/membership", icon: Crown },
   // { label: "Rewards & Offers", href: "/dashboard/rewards", icon: Gift },
-  { label: "Learning Center", href: "https://www.zepresearch.com/courses", icon: GraduationCap },
+  // { label: "Learning Center", href: "/dashboard/learning-center", icon: GraduationCap },
   // { label: "Notifications", href: "/dashboard/notifications", icon: Bell, badge: 3 },
   { label: "Support", href: "/dashboard/support", icon: HelpCircle },
   // { label: "Settings", href: "/dashboard/settings", icon: Settings },
@@ -103,8 +103,6 @@ export default function DashboardSidebar({ isOpen, onClose }) {
                 href={item.href}
                 className={`sidebar-nav-item ${isActive ? "active" : ""}`}
                 onClick={onClose}
-                target={item.label === "Learning Center" ? "_blank" : undefined}
-                rel={item.label === "Learning Center" ? "noopener noreferrer" : undefined}
               >
                 <Icon size={18} />
                 {item.label}
